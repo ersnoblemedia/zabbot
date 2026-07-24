@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@tailwind utilities;
+:root {
+  /* Brand Colors */
+  --primary: #162B6E;
+  --secondary: #24A5EE;
+  --accent: #16A34A;
+  --background: #EFF6FF;
+  --surface: #FFFFFF;
+  --card: #FFFFFF;
+  
+  /* Text and Borders */
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --border: #E2E8F0;
+  
+  /* Gamification Status */
+  --success: #16A34A;
+  --warning: #FACC15;
+  --danger: #EF4444;
+  --xp: #FACC15;
+
+  /* Basic Foreground for backwards compatibility */
+  --foreground: #0F172A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #7C6BFF;
+    --secondary: #B4AFFF;
+    --accent: #1ED3A6;
+    --background: #0F1117;
+    --surface: #181A20;
+    --card: #1F222A;
+    
+    --text-primary: #FFFFFF;
+    --text-secondary: #B5B8C5;
+    --border: #2A2E39;
+    
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #F87171;
+    --xp: #FACC15;
+    
+    --foreground: #ededed;
+  }
+}
+
+/* Zabbot Glassmorphism Utility */
+.zabbot-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+  transition: all 0.3s ease;
+}
+
+.zabbot-glass:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.02);
+}
+
+.dark .zabbot-glass {
+  background: rgba(31, 34, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark .zabbot-glass:hover {
+  background: rgba(31, 34, 42, 0.85);
+  transform: scale(1.02);
+}
+
+/* Ensure opaque content stands out */
+.glass-content-opaque {
+  opacity: 1 !important;
+  z-index: 10;
+}
+
+/* Animations */
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .7; }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes xp-float {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 1; transform: translateY(-10px); }
+  80% { opacity: 1; transform: translateY(-25px); }
+  100% { opacity: 0; transform: translateY(-35px); }
+}
+
+.scroll-hidden {
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-alerts {
+  z-index: 2000 !important;
+  margin-top: 200px !important;
+  margin-left: 300px !important;
+  position: absolute !important;
+  /* background-color: "red" !important; */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.gradient-border {
+  border: 6px solid;
+  border-image-source: linear-gradient(180deg, #03A7F3 0%, #005278 100%);
+  border-image-slice: 1;
+}
+
+/* Hide scrollbar for Chrome, Safari, Edge, Opera */
+.no-scrollbar::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Hide scrollbar for Firefox */
+.no-scrollbar {
+  scrollbar-width: none;           /* Firefox */
+  -ms-overflow-style: none;        /* IE/old Edge */
+}
+
+/* Optional: smoother touch scrolling on iOS */
+.no-scrollbar {
+  -webkit-overflow-scrolling: touch;
+}
+
+.list-green-tick {
+  list-style-image: url('/landingPage/green-tick.svg');
+}
+
+.list-blue-tick {
+  list-style-image: url('/landingPage/blue-tick.svg');
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* @keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} */
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
